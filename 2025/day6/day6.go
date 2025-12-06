@@ -42,7 +42,83 @@ func part1(problems [][]int, operations string) int {
 }
 
 func part2(lines []string) int {
-	return 0
+	if len(lines) == 0 {
+		return 0
+	}
+
+	maxLen := 0
+	for _, line := range lines {
+		if len(line) > maxLen {
+			maxLen = len(line)
+		}
+	}
+
+	total := 0
+	currentProblem := []int{}
+	var operator rune
+
+	for col := maxLen - 1; col >= 0; col-- {
+		allSpaces := true
+		digitStr := ""
+
+		for row := 0; row < len(lines)-1; row++ {
+			if col < len(lines[row]) {
+				ch := rune(lines[row][col])
+				if ch != ' ' {
+					allSpaces = false
+					digitStr += string(ch)
+				}
+			}
+		}
+
+		if col < len(lines[len(lines)-1]) {
+			opChar := rune(lines[len(lines)-1][col])
+			if opChar == MULTIPLY || opChar == ADD {
+				operator = opChar
+				allSpaces = false
+			}
+		}
+
+		if !allSpaces && digitStr != "" {
+			num, _ := strconv.Atoi(digitStr)
+			currentProblem = append(currentProblem, num)
+		}
+
+		if allSpaces && len(currentProblem) > 0 {
+			var subTotal int
+			if operator == MULTIPLY {
+				subTotal = 1
+				for _, x := range currentProblem {
+					subTotal *= x
+				}
+			} else {
+				subTotal = 0
+				for _, x := range currentProblem {
+					subTotal += x
+				}
+			}
+			total += subTotal
+			currentProblem = []int{}
+		}
+	}
+
+	if len(currentProblem) > 0 {
+		var subTotal int
+		if operator == MULTIPLY {
+			subTotal = 1
+			for _, x := range currentProblem {
+				subTotal *= x
+			}
+		} else {
+			subTotal = 0
+			for _, x := range currentProblem {
+				subTotal += x
+			}
+		}
+		total += subTotal
+	}
+
+	return total
 }
 
 func main() {
