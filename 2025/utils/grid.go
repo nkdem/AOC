@@ -15,6 +15,8 @@ var (
 	Right = Direction{0, 1}
 )
 
+type Grid [][]rune
+
 var Directions4 = []Direction{Up, Down, Left, Right}
 var Directions8 = []Direction{Up, Down, Left, Right, {-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
 
