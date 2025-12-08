@@ -78,7 +78,7 @@ func part1(pairs []Pair, numJunctions int, numConnections int) int {
 	}
 
 	circuitSizes := make(map[int]int)
-	for i := 0; i < numJunctions; i++ {
+	for i := range numJunctions {
 		root := uf.Find(i)
 		circuitSizes[root] = uf.size[root]
 	}
@@ -91,8 +91,25 @@ func part1(pairs []Pair, numJunctions int, numConnections int) int {
 	return sizes[0] * sizes[1] * sizes[2]
 }
 
-func part2(lines []string) int {
-	return 0
+func part2(pairs []Pair, numJunctions int, junctions []JunctionBox) int {
+	uf := NewUnionFind(numJunctions)
+
+	merges := 0
+	var lastPair Pair
+
+	for _, pair := range pairs {
+		if uf.Union(pair.i, pair.j) {
+			merges++
+			lastPair = pair
+
+			// once at n-1, all junctions are connected
+			if merges == numJunctions-1 {
+				break
+			}
+		}
+	}
+
+	return junctions[lastPair.i].X * junctions[lastPair.j].X
 }
 
 func main() {
@@ -123,5 +140,5 @@ func main() {
 	// fmt.Println(pairs)
 
 	fmt.Println("Part 1:", part1(pairs, len(junctions), 1000))
-	fmt.Println("Part 2:", part2(lines))
+	fmt.Println("Part 2:", part2(pairs, len(junctions), junctions))
 }
